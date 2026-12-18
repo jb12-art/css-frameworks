@@ -1,5 +1,8 @@
-// postCard.js
+// js/ui/postCard.js
+
 // Shared with index.js, user-posts.js, user-profile.js
+
+'use strict'; // Strict mode ON in local browser.
 
 import { load } from '../api/storage.js';
 

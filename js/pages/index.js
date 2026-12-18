@@ -1,6 +1,6 @@
-// pages/index.js
+// js/pages/index.js
 
-'use-strict'; // Strict mode ON in local browser.
+'use strict'; // Strict mode ON in local browser.
 
 import { createPostCard } from '../ui/postCard.js';
 

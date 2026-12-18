@@ -1,10 +1,11 @@
-// unused/api.js
+// js/api/api.js
+
 // All API and localStorage functions
 
 // =============================
 // API details
 // =============================
-'use-strict'; // Strict mode ON in local browser.
+'use strict'; // Strict mode ON in local browser.
 
 export const API_KEY = '23b0a87d-57db-46c3-9d24-ad236eb84ac5';
 export const API_BASE = 'https://v2.api.noroff.dev';
@@ -48,7 +49,6 @@ export async function getPost(id) {
   });
 
   const data = await response.json();
-  console.log('Fetch single post:', data); // see in console
   return data;
 }
 
@@ -65,7 +65,6 @@ export async function getUserPosts(username) {
   );
 
   const data = await response.json();
-  console.log(`Posts of user ${username}:`, data);
   return data;
 }
 
@@ -98,7 +97,6 @@ export async function createPost(title, body, imageUrl) {
     throw new Error(data.errors?.[0]?.message || 'Post creation failed');
   }
 
-  console.log('Created post:', data);
   return data;
 }
 
@@ -113,8 +111,6 @@ export async function updatePost(id, title, body, imageUrl) {
   if (imageUrl && imageUrl.trim() !== '') {
     postData.media = { url: imageUrl, alt: title };
   }
-
-  console.log('Updating post:', postData);
 
   const response = await fetch(`${API_BASE}/social/posts/${id}`, {
     method: 'PUT',
@@ -133,7 +129,6 @@ export async function updatePost(id, title, body, imageUrl) {
     throw new Error(data.errors?.[0]?.message || 'Post update failed');
   }
 
-  console.log('Updated post:', data);
   return data;
 }
 
@@ -148,7 +143,6 @@ export async function deletePost(id) {
   });
 
   if (response.ok) {
-    console.log(`Post ${id} deleted successfully`);
   } else {
     console.error('Failed to delete post:', await response.json());
   }
@@ -172,7 +166,6 @@ export async function followUser(username) {
     },
   );
   const data = await response.json();
-  console.log(`Followed ${username}:`, data);
   return data;
 }
 
@@ -190,7 +183,6 @@ export async function unfollowUser(username) {
     },
   );
   const data = await response.json();
-  console.log(`Unfollowed ${username}:`, data);
   return data;
 }
 

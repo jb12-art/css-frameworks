@@ -1,7 +1,8 @@
-// pages/user-profile.js
+// js/pages/user-profile.js
+
 // User’s own profile page
 
-'use-strict'; // Strict mode ON in local browser.
+'use strict'; // Strict mode ON in local browser.
 
 import { createPostCard } from '../ui/postCard.js';
 

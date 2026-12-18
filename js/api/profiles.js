@@ -1,9 +1,10 @@
-// api/profiles.js
+// js/api/profiles.js
+
 // =============================
 // Follow / Unfollow a user
 // =============================
 
-'use-strict'; // Strict mode ON in local browser.
+'use strict'; // Strict mode ON in local browser.
 
 import { API_BASE, API_KEY } from './config.js';
 import { load } from './storage.js';
@@ -21,7 +22,6 @@ export async function followUser(username) {
     },
   );
   const data = await response.json();
-  console.log(`Followed ${username}:`, data);
   return data;
 }
 
@@ -38,7 +38,6 @@ export async function unfollowUser(username) {
     },
   );
   const data = await response.json();
-  console.log(`Unfollowed ${username}:`, data);
   return data;
 }
 

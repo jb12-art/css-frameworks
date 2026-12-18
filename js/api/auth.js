@@ -1,9 +1,10 @@
-// api/auth.js
+// js/api/auth.js
+
 // =============================
 // Auth functions
 // =============================
 
-'use-strict'; // Strict mode ON in local browser.
+'use strict'; // Strict mode ON in local browser.
 
 import { API_BASE, API_AUTH, API_REGISTER, API_LOGIN } from './config.js';
 import { save } from './storage.js';
