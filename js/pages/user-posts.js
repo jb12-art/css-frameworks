@@ -113,8 +113,8 @@ async function displayUserPosts() {
   // Open single post
   document.querySelectorAll('.view-post-btn').forEach((btn) => {
     btn.addEventListener('click', (event) => {
-      const id = event.target.dataset.id;
-      window.open(`post.html?id=${id}`);
+      const id = event.currentTarget.dataset.id;
+      window.location.href = `post.html?id=${id}`;
     });
   });
 }

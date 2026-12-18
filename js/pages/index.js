@@ -82,8 +82,8 @@ async function displayPosts(searchTerm = '', fetch = false) {
       event.stopPropagation();
       const username = btn.dataset.username;
 
-      // Open new browser window tab
-      window.open(`user-posts.html?name=${username}`, '_blank');
+      // Open users's posts
+      window.location.href = `user-posts.html?name=${encodeURIComponent(username)}`;
     });
   });
 
