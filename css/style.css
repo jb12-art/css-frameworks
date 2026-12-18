@@ -366,6 +366,9 @@
   .border-black {
     border-color: var(--color-black);
   }
+  .bg-\[\#7acfe9\] {
+    background-color: #7acfe9;
+  }
   .bg-\[darksalmon\] {
     background-color: darksalmon;
   }
