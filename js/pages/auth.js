@@ -2,7 +2,7 @@
 
 'use strict';
 
-import { setAuthListener } from '../api/auth';
+import { setAuthListener } from '../api/auth.js';
 
 // Run login and registration form listeners
 setAuthListener();
