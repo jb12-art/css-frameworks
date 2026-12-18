@@ -135,7 +135,7 @@ async function displayPosts(searchTerm = '', fetch = false) {
 
         await updatePost(
           id,
-          e.target.edittitle.value,
+          e.target.editTitle.value,
           e.target.editBody.value,
           e.target.editImage.value,
         );
