@@ -45,6 +45,14 @@ export async function login(email, password) {
   throw new Error('Could not login to the account');
 }
 
+// Logout user
+export function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('profile');
+
+  window.location.href = '../index.html';
+}
+
 // Handle register/login
 export function setAuthListener() {
   const registerForm = document.getElementById('registerForm');
