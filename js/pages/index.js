@@ -14,7 +14,6 @@ import {
 } from '../api/posts.js';
 
 import { load } from '../api/storage.js';
-import { setAuthListener } from '../api/auth.js';
 
 let allPosts = []; // store posts globally
 let visibleCount = 10; // 10 posts will be shown at a time
@@ -215,6 +214,8 @@ if (loadMoreBtn) {
 // =============================
 // Run setup
 // =============================
-// Run displayPosts after login
-displayPosts('', true);
-setAuthListener();
+
+// check if user is logged in
+if (load('token')) {
+  displayPosts('', true);
+}
