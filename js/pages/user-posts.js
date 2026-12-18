@@ -19,7 +19,6 @@ function getQueryParam(key) {
 
 async function displayUserPosts() {
   const container = document.querySelector('.media-box');
-  // container.className = 'media-box';
   if (!container) return;
 
   const username = getQueryParam('name');
@@ -111,11 +110,11 @@ async function displayUserPosts() {
     container.appendChild(postCard);
   });
 
-  // Open single post in new tab
+  // Open single post
   document.querySelectorAll('.view-post-btn').forEach((btn) => {
     btn.addEventListener('click', (event) => {
       const id = event.target.dataset.id;
-      window.open(`post.html?id=${id}`, '_blank');
+      window.open(`post.html?id=${id}`);
     });
   });
 }
