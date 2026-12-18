@@ -1,23 +1,24 @@
+// api/profiles.js
 // =============================
 // Follow / Unfollow a user
 // =============================
 
-"use-strict"; // Strict mode ON in local browser.
+'use-strict'; // Strict mode ON in local browser.
 
-import { API_BASE, API_KEY } from "./config.js";
-import { load } from "./storage.js";
+import { API_BASE, API_KEY } from './config.js';
+import { load } from './storage.js';
 
 // Follow a user
 export async function followUser(username) {
   const response = await fetch(
     `${API_BASE}/social/profiles/${username}/follow`,
     {
-      method: "PUT",
+      method: 'PUT',
       headers: {
-        Authorization: `Bearer ${load("token")}`,
-        "X-noroff-API-Key": API_KEY,
+        Authorization: `Bearer ${load('token')}`,
+        'X-noroff-API-Key': API_KEY,
       },
-    }
+    },
   );
   const data = await response.json();
   console.log(`Followed ${username}:`, data);
@@ -29,12 +30,12 @@ export async function unfollowUser(username) {
   const response = await fetch(
     `${API_BASE}/social/profiles/${username}/unfollow`,
     {
-      method: "PUT",
+      method: 'PUT',
       headers: {
-        Authorization: `Bearer ${load("token")}`,
-        "X-Noroff-API-Key": API_KEY,
+        Authorization: `Bearer ${load('token')}`,
+        'X-Noroff-API-Key': API_KEY,
       },
-    }
+    },
   );
   const data = await response.json();
   console.log(`Unfollowed ${username}:`, data);
@@ -47,10 +48,10 @@ export async function getProfile(username) {
     `${API_BASE}/social/profiles/${username}?_followers=true&_following=true`,
     {
       headers: {
-        Authorization: `Bearer ${load("token")}`,
-        "X-Noroff-API-Key": API_KEY,
+        Authorization: `Bearer ${load('token')}`,
+        'X-Noroff-API-Key': API_KEY,
       },
-    }
+    },
   );
   const data = await response.json();
   return data;

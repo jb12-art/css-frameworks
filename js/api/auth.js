@@ -1,3 +1,4 @@
+// api/auth.js
 // =============================
 // Auth functions
 // =============================
@@ -19,7 +20,7 @@ export async function register(name, email, password) {
 
   if (response.ok) return await response.json();
   throw new Error(
-    'Account is already registered, choose another name and email.'
+    'Account is already registered, choose another name and email.',
   );
 }
 

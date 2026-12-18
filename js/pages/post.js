@@ -1,5 +1,6 @@
-// post.js
+// pages/post.js
 // View Single Post
+
 'use-strict'; // Strict mode ON in local browser.
 
 import { load } from '../api/storage.js';

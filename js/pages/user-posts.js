@@ -1,5 +1,6 @@
+// pages/user-posts.js
 // All posts from one user
-// user-posts.js
+
 'use-strict'; // Strict mode ON in local browser.
 
 import { createPostCard } from '../ui/postCard.js';

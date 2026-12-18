@@ -1,7 +1,9 @@
+// api/storage.js
 // =============================
 // Local storage functions
 // =============================
-"use-strict"; // Strict mode ON in local browser.
+
+'use-strict'; // Strict mode ON in local browser.
 
 export function save(key, value) {
   localStorage.setItem(key, JSON.stringify(value));

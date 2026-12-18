@@ -1,3 +1,4 @@
+// api/posts.js
 // =============================
 // API features
 // =============================
@@ -18,7 +19,7 @@ export async function getPosts(limit = 10, page = 1) {
         Authorization: `Bearer ${load('token')}`,
         'X-Noroff-API-Key': API_KEY,
       },
-    }
+    },
   );
   return await response.json();
 }
@@ -50,7 +51,7 @@ export async function getUserPosts(username) {
         Authorization: `Bearer ${load('token')}`,
         'X-Noroff-API-Key': API_KEY,
       },
-    }
+    },
   );
 
   const data = await response.json();
@@ -163,14 +164,14 @@ export async function deletePost(id) {
 export async function searchPosts(query) {
   const response = await fetch(
     `${API_BASE}/social/posts/search?q=${encodeURIComponent(
-      query
+      query,
     )}&_author=true`,
     {
       headers: {
         Authorization: `Bearer ${load('token')}`,
         'X-Noroff-API-Key': API_KEY,
       },
-    }
+    },
   );
 
   const data = await response.json();

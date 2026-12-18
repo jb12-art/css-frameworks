@@ -1,3 +1,4 @@
+// pages/user-profile.js
 // User’s own profile page
 
 'use-strict'; // Strict mode ON in local browser.
