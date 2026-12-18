@@ -22,7 +22,16 @@ export async function getPosts(limit = 10, page = 1) {
       },
     },
   );
-  return await response.json();
+
+  // Check if request was successful
+  if (!response.ok) {
+    throw new Error(`Could not load posts: ${response.status}`);
+  }
+
+  // Convert response into JSON
+  const data = await response.json();
+
+  return data;
 }
 
 // ========================
