@@ -13,12 +13,28 @@ import {
   searchPosts,
 } from '../api/posts.js';
 
+import { logout } from '../api/auth.js';
 import { load } from '../api/storage.js';
 
 let allPosts = []; // store posts globally
 let visibleCount = 10; // 10 posts will be shown at a time
 const POSTS_PER_LOAD = 10;
 
+// Logout button
+const logoutButton = document.getElementById('logoutButton');
+
+if (logoutButton) {
+  const token = localStorage.getItem('token');
+
+  if (token) {
+    logoutButton.style.display = 'block';
+    logoutButton.addEventListener('click', logout);
+  } else {
+    logoutButton.style.display = 'none';
+  }
+}
+
+// Load more posts button
 const loadMoreBtn = document.getElementById('load-more');
 
 // ======================
