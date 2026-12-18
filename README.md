@@ -1,4 +1,4 @@
-# JS2 / Tailwind css frameworks
+# JS2 / Tailwind CSS framework
 
 ## Description
 
