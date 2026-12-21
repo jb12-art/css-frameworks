@@ -37,57 +37,57 @@
 
       <!-- (main) is shared in inputs.css -->
       <main class="grow">
-        <!-- Auth register/ login buttons -->
-        <div class="flex justify-evenly">
-          <section
-            id="authButtons"
-            class="flex flex-col gap-3 border-2 border-dotted rounded-md p-3 max-w-fit"
+        <!-- navigation bar -->
+        <nav class="mx-auto mb-8 max-w-6xl px-4" aria-label="Main navigation">
+          <div
+            class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
           >
-            <h2 class="text-lg font-semibold">Register or Login</h2>
-            <div class="flex justify-between gap-2 max-w-165px">
-              <a href="account/register.html">
-                <button
-                  class="px-4 py-2 text-sm rounded bg-sky-300 hover:bg-sky-400"
-                >
-                  Register
-                </button>
-              </a>
-
-              <a href="account/login.html">
-                <button
-                  class="px-4 py-2 text-sm rounded bg-emerald-200 hover:bg-emerald-300"
-                >
-                  Login
-                </button>
-              </a>
-            </div>
-          </section>
-
-          <!-- Logout button -->
-          <button
-            id="logoutButton"
-            class="py-2.5 px-3.75 rounded-sm no-underline bg-[#7acfe9] text-black cursor-pointer"
-          >
-            Logout
-          </button>
-
-          <!-- Your profile button -->
-          <section
-            class="flex flex-col gap-3 border-2 border-dotted rounded-md p-3 max-w-fit"
-          >
-            <h2 class="text-lg font-semibold">See profile</h2>
-
+            <!-- home link -->
             <a
-              href="user-profile.html"
-              class="inline-block px-4 py-2 text-sm rounded bg-fuchsia-300 hover:bg-fuchsia-400"
+              href="index.html"
+              class="text-lg font-semibold text-slate-700 hover:text-sky-600"
+              >Home</a
             >
-              Your Profile
-            </a>
-          </section>
-        </div>
+
+            <!-- Register and Login / Logged out -->
+            <div id="authButtons" class="grid grid-cols-2 gap-3 sm:flex">
+              <a
+                href="account/register.html"
+                class="flex h-11 w-full items-center justify-center rounded-md px-4 text-sm font-semibold text-slate-900 sm:w-32 bg-sky-300 hover:bg-sky-400"
+                >Register</a
+              >
+
+              <a
+                href="account/login.html"
+                class="flex h-11 w-full items-center justify-center rounded-md px-4 text-sm font-semibold text-slate-900 sm:w-32 bg-emerald-300 hover:bg-emerald-400"
+                >Login</a
+              >
+            </div>
+
+            <!-- Profile and Logout / logged in -->
+            <div id="loggedInButtons" class="flex flex-col gap-3 p-3 max-w-fit">
+              <!-- Your profile button -->
+              <a
+                href="user-profile.html"
+                class="flex h-11 w-full items-center justify-center rounded-md px-4 text-sm font-semibold text-slate-900 sm:w-32 bg-fuchsia-300 hover:bg-fuchsia-400"
+              >
+                Your Profile
+              </a>
+
+              <button
+                id="logoutButton"
+                type="button"
+                class="flex h-11 w-full items-center justify-center rounded-md px-4 text-sm font-semibold text-slate-900 sm:w-32 bg-rose-300 hover:bg-rose-400"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
 
         <!-- Form to create a new post -->
         <div
+          id="createPostSection"
           class="flex flex-col items-center border-b border-black pb-8 mb-12"
         >
           <h2 class="text-xl font-semibold mb-4">Create a new post</h2>
@@ -149,7 +149,7 @@
         <div id="posts"></div>
         <button
           id="load-more"
-          class="mx-auto mt-6 block px-4 py-2 mb-8 border border-black rounded bg-gray-200 hover:bg-gray-300"
+          class="mx-auto mt-6 block px-4 py-2 mb-8 border cursor-pointer border-black rounded bg-gray-200 hover:bg-gray-300"
         >
           Load more
         </button>

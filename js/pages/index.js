@@ -25,6 +25,8 @@ const POSTS_PER_LOAD = 10;
 // HTML elements
 const authButtons = document.getElementById('authButtons');
 const logoutButton = document.getElementById('logoutButton');
+const loggedInButtons = document.getElementById('loggedInButtons');
+const createPostSection = document.getElementById('createPostSection');
 
 // Check if user is logged in
 const token = load('token');
@@ -32,18 +34,25 @@ const token = load('token');
 // if user is logged in
 if (token) {
   // hide register and login buttons
-  authButtons.style.display = 'none';
+  authButtons.classList.add('hidden');
 
-  // show Logout button
-  logoutButton.style.display = 'block';
+  // show profile and Logout button
+  loggedInButtons.classList.remove('hidden');
 
+  // show create post form
+  createPostSection.style.display = 'flex';
+
+  // logout event
   logoutButton.addEventListener('click', logout);
 } else {
   // show register and login buttons
-  authButtons.style.display = 'block';
+  authButtons.classList.remove('hidden');
 
-  // hide Logout button
-  logoutButton.style.display = 'none';
+  //  hide profile and logout buttons
+  loggedInButtons.classList.add('hidden');
+
+  // hide create post from
+  createPostSection.style.display = 'none';
 }
 
 // Load more posts button
