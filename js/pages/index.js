@@ -20,18 +20,30 @@ let allPosts = []; // store posts globally
 let visibleCount = 10; // 10 posts will be shown at a time
 const POSTS_PER_LOAD = 10;
 
-// Logout button
+// Login /Logout buttons
+
+// HTML elements
+const authButtons = document.getElementById('authButtons');
 const logoutButton = document.getElementById('logoutButton');
 
-if (logoutButton) {
-  const token = localStorage.getItem('token');
+// Check if user is logged in
+const token = load('token');
 
-  if (token) {
-    logoutButton.style.display = 'block';
-    logoutButton.addEventListener('click', logout);
-  } else {
-    logoutButton.style.display = 'none';
-  }
+// if user is logged in
+if (token) {
+  // hide register and login buttons
+  authButtons.style.display = 'none';
+
+  // show Logout button
+  logoutButton.style.display = 'block';
+
+  logoutButton.addEventListener('click', logout);
+} else {
+  // show register and login buttons
+  authButtons.style.display = 'block';
+
+  // hide Logout button
+  logoutButton.style.display = 'none';
 }
 
 // Load more posts button
