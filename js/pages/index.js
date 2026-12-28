@@ -28,6 +28,10 @@ const logoutButton = document.getElementById('logoutButton');
 const loggedInButtons = document.getElementById('loggedInButtons');
 const createPostSection = document.getElementById('createPostSection');
 
+const searchPostsSection = document.getElementById('searchPostsSection');
+const latestPostsSection = document.getElementById('latestPostsSection');
+const loadMoreBtn = document.getElementById('load-more');
+
 // Check if user is logged in
 const token = load('token');
 
@@ -53,10 +57,12 @@ if (token) {
 
   // hide create post from
   createPostSection.style.display = 'none';
-}
 
-// Load more posts button
-const loadMoreBtn = document.getElementById('load-more');
+  // hide search, latest posts and load more btn
+  searchPostsSection.classList.add('hidden');
+  latestPostsSection.classList.add('hidden');
+  loadMoreBtn.classList.add('hidden');
+}
 
 // ======================
 // Fetch & Display posts
