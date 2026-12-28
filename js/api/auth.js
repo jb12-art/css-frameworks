@@ -106,7 +106,7 @@ export function setAuthListener() {
         event.target.reset();
 
         setTimeout(() => {
-          window.location.href = '../index.html';
+          window.location.href = 'index.html';
         });
       } catch (error) {
         messageBox.textContent = error.message;
